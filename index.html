@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Application</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.quiz-box{
+    background:white;
+    width:400px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    background:#007bff;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.option{
+    margin:10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-box">
+
+    <h2 id="question">Question</h2>
+
+    <div id="options"></div>
+
+    <button onclick="nextQuestion()">Next</button>
+
+</div>
+
+<script>
+
+const quiz = [
+
+{
+question:"What does CPU stand for?",
+options:[
+"Central Processing Unit",
+"Computer Personal Unit",
+"Central Program Utility",
+"Control Processing Unit"
+],
+answer:"Central Processing Unit"
+},
+
+{
+question:"Which language is used for web pages?",
+options:[
+"HTML",
+"C#",
+"Python",
+"Java"
+],
+answer:"HTML"
+},
+
+{
+question:"Which company developed Windows?",
+options:[
+"Google",
+"Apple",
+"Microsoft",
+"IBM"
+],
+answer:"Microsoft"
+}
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion(){
+
+const q = quiz[currentQuestion];
+
+document.getElementById("question").innerText =
+q.question;
+
+let optionsHTML = "";
+
+q.options.forEach(option => {
+
+optionsHTML += `
+<div class="option">
+<label>
+<input type="radio"
+name="answer"
+value="${option}">
+${option}
+</label>
+</div>
+`;
+
+});
+
+document.getElementById("options").innerHTML =
+optionsHTML;
+
+}
+
+function nextQuestion(){
+
+let selected =
+document.querySelector(
+'input[name="answer"]:checked'
+);
+
+if(!selected){
+alert("Please select an answer");
+return;
+}
+
+if(
+selected.value ===
+quiz[currentQuestion].answer
+){
+score++;
+}
+
+currentQuestion++;
+
+if(currentQuestion < quiz.length){
+
+loadQuestion();
+
+}else{
+
+document.querySelector(".quiz-box")
+.innerHTML = `
+<h2>Quiz Completed!</h2>
+<p>Your Score: ${score}/${quiz.length}</p>
+<button onclick="location.reload()">
+Restart Quiz
+</button>
+`;
+
+}
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
